@@ -1,0 +1,41 @@
+.price-display {
+  background: #eee0ff6b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  border: 1px solid #7008e76b;
+}
+
+.exchange-rate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rate-label {
+  font-size: 12px;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.rate-value {
+  font-size: 14px;
+  color: #7008E7;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 600px) {
+  .price-display {
+    padding: 10px 12px;
+  }
+
+  .rate-label {
+    font-size: 11px;
+  }
+
+  .rate-value {
+    font-size: 12px;
+  }
+}

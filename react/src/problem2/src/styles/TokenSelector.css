@@ -1,0 +1,68 @@
+.token-selector-btn {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
+
+.token-selector-btn.disabled {
+  background-color: #eee;
+}
+
+.token-select {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.selected-token {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border: 1px solid #e0e0e0;
+  min-width: 130px;
+  pointer-events: none;
+}
+
+.token-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f0f0f0;
+}
+
+.token-symbol {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.token-selector:hover .selected-token {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+@media (max-width: 600px) {
+  .selected-token {
+    min-width: 100px;
+    padding: 10px 12px;
+  }
+
+  .token-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .token-symbol {
+    font-size: 12px;
+  }
+}
