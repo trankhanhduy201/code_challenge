@@ -56,15 +56,13 @@ const WalletPage: React.FC<Props> = (props: Props) => {
       const priority = getPriority(balance.blockchain);
 
       // Bug fix: the original used an undefined `lhsPriority` variable.
-      // Most wallet UIs only show balances with a known chain (priority > DEFAULT)
-      // and a positive amount.
-      if (priority <= DEFAULT_PRIORITY || balance.amount <= 0) return acc;
-
-      acc.push({
-        ...balance,
-        priority,
-        formatted: balance.amount.toFixed(),
-      });
+      if (priority > DEFAULT_PRIORITY && balance.amount <= 0) {
+        acc.push({
+          ...balance,
+          priority,
+          formatted: balance.amount.toFixed(),
+        });
+      }
 
       return acc;
     }, []);
@@ -72,10 +70,11 @@ const WalletPage: React.FC<Props> = (props: Props) => {
     // Bug fix: comparator must always return a number (including 0 for ties).
     eligible.sort((lhs, rhs) => {
       // Higher priority first.
-      if (lhs.priority !== rhs.priority) return rhs.priority - lhs.priority;
-      // Optional stable tie-breakers to avoid engine-dependent ordering.
-      if (lhs.currency !== rhs.currency) return lhs.currency.localeCompare(rhs.currency);
-      return lhs.blockchain.localeCompare(rhs.blockchain);
+      if (lhs.priority > rhs.priority) return -1;
+      // Lower priority second.
+      if (rhs.priority > lhs.priority) return 1;
+      // Keep the original behavior for equal priority (stable sort).
+      return 0;
     });
 
     return eligible;
