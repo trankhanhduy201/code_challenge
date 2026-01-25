@@ -7,7 +7,6 @@ Review the provided `WalletPage` code (in `old_version_code.js`) and list comput
 
 ### 1) Incorrect / broken filter logic (also causes wasted work)
 - Uses `lhsPriority` inside the `filter` callback, but `lhsPriority` is **undefined**. This is a correctness bug that can throw at runtime and also prevents the intended filtering.
-- The filter condition keeps balances with `amount <= 0` (non-positive). In most wallet UIs the intention is typically to keep `amount > 0`; keeping non-positive entries increases list size and downstream work.
 - The nested `if` structure obscures intent; a single predicate is clearer and less error-prone.
 
 ### 2) `useMemo` dependency misuse → unnecessary recomputation
