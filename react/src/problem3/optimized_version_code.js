@@ -68,7 +68,7 @@ const WalletPage: React.FC<Props> = (props: Props) => {
     }, []);
 
     // Bug fix: comparator must always return a number (including 0 for ties).
-    eligible.sort((lhs, rhs) => {
+    eligible.sort((lhs: FormattedWalletBalance, rhs: FormattedWalletBalance) => {
       // Higher priority first.
       if (lhs.priority > rhs.priority) return -1;
       // Lower priority second.
@@ -86,7 +86,7 @@ const WalletPage: React.FC<Props> = (props: Props) => {
   const rows = useMemo(() => {
     // Optimization: build rows from the already formatted balances.
     // This avoids the unused `formattedBalances` array and avoids double-mapping.
-    return formattedSortedBalances.map((balance) => {
+    return formattedSortedBalances.map((balance: FormattedWalletBalance) => {
       // Robustness: handle missing price -> treat as 0 instead of NaN.
       const price = prices?.[balance.currency] ?? 0;
       const usdValue = price * balance.amount;
