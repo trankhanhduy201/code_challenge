@@ -5,15 +5,18 @@ Create a currency swap form based on the template provided in the folder. A user
 
 *You may use any third party plugin, library, and/or framework for this problem.*
 
-## Demo Evidence
+## Demo
 
-### Link
-[Demo link](https://code-challenge-three-virid.vercel.app/)
+**Link:** [https://code-challenge-three-virid.vercel.app/](https://code-challenge-three-virid.vercel.app/)
+
+## Run locally
+```bash
+cd react/src/problem2
+npm install
+npm run dev
+```
+Then open the URL printed by Vite (usually `http://localhost:5173`).
 
 ### Screenshot
 
 ![Currency Swap Form Screenshot](./demo/form_image.png)
-
-### Video
-
-https://github.com/user-attachments/assets/7f514dc9-b64b-4b8d-abb3-9e735ed06b3b
